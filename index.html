@@ -1,0 +1,214 @@
+Copy EVERYTHING below and paste it into GitHub's index.html editor.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Lily 🌸</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #fff0f6, #f8dce9, #eec5d8);
+  overflow: hidden;
+}
+
+.scene {
+  width: min(95vw, 650px);
+  text-align: center;
+}
+
+svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.petal {
+  transform-box: view-box;
+  transform-origin: 350px 345px;
+  animation: bloom 3s cubic-bezier(.2,.8,.3,1) forwards;
+  transform: rotate(var(--angle)) scale(.04);
+  opacity: 0;
+}
+
+.petal:nth-child(1) { animation-delay: .2s; }
+.petal:nth-child(2) { animation-delay: .4s; }
+.petal:nth-child(3) { animation-delay: .6s; }
+.petal:nth-child(4) { animation-delay: .8s; }
+.petal:nth-child(5) { animation-delay: 1s; }
+.petal:nth-child(6) { animation-delay: 1.2s; }
+
+@keyframes bloom {
+  0% {
+    transform: rotate(var(--angle)) scale(.04);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(calc(var(--angle) - 8deg)) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--angle)) scale(1);
+  }
+}
+
+.vein {
+  fill: none;
+  stroke: #c94c83;
+  stroke-width: 2;
+  opacity: .42;
+  stroke-linecap: round;
+}
+
+.title {
+  color: #a83d70;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 5px;
+  margin-top: -20px;
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+<svg viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+  <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff1f8"/>
+    <stop offset="35%" stop-color="#f9a8ce"/>
+    <stop offset="75%" stop-color="#e85c9c"/>
+    <stop offset="100%" stop-color="#b93675"/>
+  </linearGradient>
+
+  <linearGradient id="lightPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff4fa"/>
+    <stop offset="55%" stop-color="#f6a5cb"/>
+    <stop offset="100%" stop-color="#d64c91"/>
+  </linearGradient>
+
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#285b39"/>
+    <stop offset="50%" stop-color="#76a85e"/>
+    <stop offset="100%" stop-color="#285b39"/>
+  </linearGradient>
+</defs>
+
+<!-- Stem -->
+<path d="M350 340 C345 450 365 550 350 680"
+      stroke="url(#stem)" stroke-width="13" fill="none"
+      stroke-linecap="round"/>
+
+<!-- Leaves -->
+<path d="M350 525 C265 450 190 485 215 535
+         C250 585 315 560 350 525Z"
+      fill="#548b51"/>
+<path d="M350 590 C425 515 500 535 478 580
+         C450 620 390 615 350 590Z"
+      fill="#76a85e"/>
+
+<path d="M350 525 Q280 510 225 525"
+      stroke="#a9c98b" stroke-width="3" fill="none"/>
+<path d="M350 590 Q420 570 470 565"
+      stroke="#b5d293" stroke-width="3" fill="none"/>
+
+<!-- Six opening petals -->
+<g id="flower">
+
+<g class="petal" style="--angle:0deg">
+  <path d="M350 345
+    C300 275 230 175 270 85
+    C295 25 405 25 430 85
+    C470 175 400 275 350 345Z"
+    fill="url(#pink)" stroke="#d85b98" stroke-width="2"/>
+  <path class="vein" d="M350 345 Q350 185 350 65"/>
+  <path class="vein" d="M350 300 Q310 185 285 110"/>
+  <path class="vein" d="M350 300 Q390 185 415 110"/>
+</g>
+
+<g class="petal" style="--angle:60deg">
+  <path d="M350 345
+    C300 275 230 175 270 85
+    C295 25 405 25 430 85
+    C470 175 400 275 350 345Z"
+    fill="url(#lightPink)" stroke="#d85b98" stroke-width="2"/>
+  <path class="vein" d="M350 345 Q350 185 350 65"/>
+</g>
+
+<g class="petal" style="--angle:120deg">
+  <path d="M350 345
+    C300 275 230 175 270 85
+    C295 25 405 25 430 85
+    C470 175 400 275 350 345Z"
+    fill="url(#pink)" stroke="#d85b98" stroke-width="2"/>
+  <path class="vein" d="M350 345 Q350 185 350 65"/>
+</g>
+
+<g class="petal" style="--angle:180deg">
+  <path d="M350 345
+    C300 275 230 175 270 85
+    C295 25 405 25 430 85
+    C470 175 400 275 350 345Z"
+    fill="url(#lightPink)" stroke="#d85b98" stroke-width="2"/>
+  <path class="vein" d="M350 345 Q350 185 350 65"/>
+</g>
+
+<g class="petal" style="--angle:240deg">
+  <path d="M350 345
+    C300 275 230 175 270 85
+    C295 25 405 25 430 85
+    C470 175 400 275 350 345Z"
+    fill="url(#pink)" stroke="#d85b98" stroke-width="2"/>
+  <path class="vein" d="M350 345 Q350 185 350 65"/>
+</g>
+
+<g class="petal" style="--angle:300deg">
+  <path d="M350 345
+    C300 275 230 175 270 85
+    C295 25 405 25 430 85
+    C470 175 400 275 350 345Z"
+    fill="url(#lightPink)" stroke="#d85b98" stroke-width="2"/>
+  <path class="vein" d="M350 345 Q350 185 350 65"/>
+</g>
+
+</g>
+
+<!-- Flower centre -->
+<circle cx="350" cy="345" r="16" fill="#e9a12e"/>
+
+<!-- Stamens -->
+<g stroke="#d6a12d" stroke-width="4" fill="none" stroke-linecap="round">
+  <path d="M350 345 Q320 285 295 250"/>
+  <path d="M350 345 Q335 275 335 230"/>
+  <path d="M350 345 Q365 275 365 230"/>
+  <path d="M350 345 Q390 285 405 250"/>
+  <path d="M350 345 Q350 275 350 225"/>
+</g>
+
+<g fill="#a96a27">
+  <ellipse cx="293" cy="247" rx="8" ry="13" transform="rotate(-30 293 247)"/>
+  <ellipse cx="335" cy="228" rx="8" ry="13"/>
+  <ellipse cx="365" cy="228" rx="8" ry="13"/>
+  <ellipse cx="407" cy="247" rx="8" ry="13" transform="rotate(30 407 247)"/>
+  <ellipse cx="350" cy="222" rx="8" ry="13"/>
+</g>
+
+</svg>
+
+<div class="title">PINK LILY</div>
+</div>
+</body>
+</html>
